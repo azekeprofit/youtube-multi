@@ -20,18 +20,17 @@ let loadSrtLine = (track, capId, srtLines) => {
   let lineRegex = /(\d+)\r?\n(\d\d):(\d\d):(\d\d)\,(\d\d\d) --> (\d\d):(\d\d):(\d\d)\,(\d\d\d)\r?\n/
   let i = srtLines->String.splitByRegExp(lineRegex)->Array.values->Iterator.drop(1)
 
-  let cue = i => {
+  // @tailcall // see: https://github.com/rescript-lang/rescript/pull/9592/
+  let rec cue = i => {
     let? Some(index) = int(i)
     let? Some(start) = time(i)
     let? Some(end) = time(i)
     let? Some(text) = str(i)
     Captions.addCue(track, capId, start, end, text, index)
-    Some(1)
+    cue(i)
   }
 
-  while cue(i)->Option.isSome {
-    1->ignore
-  }
+  cue(i)->ignore
 }
 
 let createTrack = (fileName, lines) =>
