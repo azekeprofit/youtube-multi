@@ -5,10 +5,13 @@
   "packageManager": "bun",
   "devDependencies": {
     "@rescript/webapi": "0.1.0-alpha-b1d58f9",
+    "debounce": "^4.0.0",
     "rescript": "13.0.0-alpha.7"
   },
   "scripts": {
-    "watch": "rescript watch",
+    "watch:rescript": "rescript watch",
+    "watch:bundle": "bun run cfg/watch.js",
+    "dev": "bun run --parallel watch:rescript watch:bundle",
     "clean": "rescript clean",
     "format": "rescript format",
     "build": "bun run rescript build; bun run cfg/build.js"
