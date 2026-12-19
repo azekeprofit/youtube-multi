@@ -2,9 +2,8 @@
 /* Below is a number of aliases to the common `Jsx` module */
 type element = Jsx.element
 
-type component<'props> = Jsx.component<'props>
-
-type componentLike<'props, 'return> = Jsx.componentLike<'props, 'return>
+type component<'t> = Component.component<'t>
+let component = Component.component
 
 @module("preact/jsx-runtime")
 external jsx: (component<'props>, 'props) => element = "jsx"
@@ -46,17 +45,17 @@ module Elements = {
     ariaHasPopup?: string,
     @as("data-caption-id")
     dataCaptionId?: string,
-    @as(`onInput`)
+    @as("onInput")
     onInputEvent?: inputEventProps => unit,
-    @as(`checked`)
+    @as("checked")
     checkedAsSignal?: Signalish.t<bool>,
-    @as(`title`)
+    @as("title")
     titleAsSignal?: Signalish.t<string>,
-    @as(`className`)
+    @as("className")
     classAsSignal?: Signalish.t<string>,
-    @as(`aria-pressed`)
+    @as("aria-pressed")
     ariaPressedAsSignal?: Signalish.t<[#"true" | #"false" | #mixed]>,
-    @as(`fill-opacity`)
+    @as("fill-opacity")
     fillOpacityAsSignal?: Signalish.t<string>,
   }
 
@@ -81,12 +80,14 @@ module Elements = {
 }
 
 @module("preact")
-external render: (element, WebAPI.DOMTypes.element) => unit = "render"
+external render: (element, WebAPI.DOMTree.element) => unit = "render"
+
 @module("preact")
-external createPortal: (element, WebAPI.DOMTypes.element) => Jsx.element = "createPortal"
+external createPortal: (element, WebAPI.DOMTree.element) => Jsx.element = "createPortal"
 
 @module("@preact/hooks")
 external useEffect: (unit => Types.cleanup) => unit = "useEffect"
+
 @module("preact/hooks")
 external useMemo: (unit => 'val, array<_>) => 'val = "useMemo"
 
@@ -96,10 +97,12 @@ type ref<'t> = {
 
 @module("preact/hooks")
 external useRef: 'val => ref<'val> = "useRef"
+
 external domRef: ref<'t> => JsxDOM.domRef = "%identity"
 external callbackRef: ('t => Types.cleanup) => JsxDOM.domRef = "%identity"
 
 @module("preact/hooks")
 external useCallback: ('arg => 'res, array<_>) => 'arg => 'res = "useCallback"
 
-let get: string => 't = selector => document->WebAPI.Document.querySelector(selector)->Null.toOption
+let get: string => 't = selector =>
+  WebAPI.DOM.window->WebAPI.Window.document->WebAPI.Document.querySelector(selector)->Null.toOption

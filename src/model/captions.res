@@ -27,12 +27,14 @@ let getLang = (Youtube.LanguageCode(l)) =>
   | Some(lang) => lang
   | _ => ""
   }
+
 let sameLanguage = (lang1, lang2) => lang1 == lang2 || lang1->getLang == lang2->getLang
 
 type videoPlayerCaptions = {track: Youtube.ytCaptionTrack, captionId: Types.captionId}
 
 /// re-calculates when video changes
 let playerCaptions = Signal.make([])
+
 videoUrlId.subscribe(vId => {
   let tracks = Youtube.getAllTracks(videoPlayer.peek())
 
@@ -41,11 +43,17 @@ videoUrlId.subscribe(vId => {
   | _ =>
     tracks->Array.filter(t =>
       t.kind == Asr
-        ? sameLanguage(LanguageCode(navigator.language), t.languageCode)
-            ? tracks->Array.some(
-                ({languageCode, kind}) => kind != Asr && sameLanguage(t.languageCode, languageCode),
-              )
-            : false
+        ? (
+            sameLanguage(
+              LanguageCode(WebAPI.DOM.window->WebAPI.Window.navigator->WebAPI.Navigator.language),
+              t.languageCode,
+            )
+              ? tracks->Array.some(
+                  ({languageCode, kind}) =>
+                    kind != Asr && sameLanguage(t.languageCode, languageCode),
+                )
+              : false
+          )
         : true
     )
   }

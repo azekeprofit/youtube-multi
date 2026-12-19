@@ -26,6 +26,5 @@
   },
   "dependencies": [
     "@rescript/webapi"
-  ],
-  "compiler-flags": ["-open WebAPI.Global"]
+  ]
 }

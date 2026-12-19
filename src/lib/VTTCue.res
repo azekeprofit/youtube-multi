@@ -1,10 +1,8 @@
 type t = {
   text: string,
-  ...WebAPI.WebVTTTypes.textTrackCue,
+  ...WebAPI.WebVttTypes.textTrackCue,
 }
 
 @new external make: (float, float, string) => t = "VTTCue"
-external asTrack: t => WebAPI.WebVTTTypes.textTrackCue = "%identity"
-
-@get external cueListLength: WebAPI.WebVTTTypes.textTrackCueList => int = "length"
-external cueListToArray: WebAPI.WebVTTTypes.textTrackCueList => array<t> = "Array.from"
+external asTrack: t => WebAPI.WebVttTypes.textTrackCue = "%identity"
+external cueListToArray: WebAPI.WebVttTypes.textTrackCueList => array<t> = "Array.from"

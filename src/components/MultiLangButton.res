@@ -1,4 +1,5 @@
 let pressed = Signal.make(false)
+
 @jsx.component
 let make = (~player, ~ytSettingsMenu) => {
   let anyCaptions = Signal.useComputed(_ =>

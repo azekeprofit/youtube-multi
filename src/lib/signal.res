@@ -39,9 +39,9 @@ external string: t<string> => Jsx.element = "%identity"
 external useComputed: (unit => 't) => t<'t> = "useComputed"
 
 type showProps = {@as("when") when_: t<bool>, fallback?: Jsx.element, children?: Jsx.element}
+
 @module("@preact/signals/utils")
-external show: showProps => Jsx.element = "Show"
-let show = show
+external show: Component.component<showProps> = "Show"
 
 type forProps<'val> = {
   each: t<array<'val>>,
@@ -49,9 +49,9 @@ type forProps<'val> = {
   getKey?: 'val => string,
   children: ('val, int) => Jsx.element,
 }
+
 @module("@preact/signals/utils")
-external for_: forProps<'val> => Jsx.element = "For"
-let for_ = for_
+external for_: Component.component<forProps<'val>> = "For"
 
 /// Prevent Rescript optimising away signal values as dead code, because we need signal.value evaluating
 //  for its tracking effect even if value itself isn't used

@@ -6,6 +6,7 @@ type potEventDetails = {
     pot: string,
   },
 }
+
 let addPot = ({detail: {videoId, pot}}) =>
   switch videoId {
   | VideoId(v) if !(potsContainer.value->Dict.has(v)) => potsContainer->Store.update(v, pot)

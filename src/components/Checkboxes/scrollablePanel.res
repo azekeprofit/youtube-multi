@@ -20,7 +20,7 @@ let make = _ => {
 
   let mouseUp = _ => {
     if intervalRef.current != 0 {
-      WebAPI.Window.clearInterval(window, intervalRef.current)
+      WebAPI.DOM.window->WebAPI.Window.clearInterval(intervalRef.current)
       intervalRef.current = 0
     }
   }
@@ -30,7 +30,7 @@ let make = _ => {
       onMouseDown: _ =>
         if intervalRef.current == 0 {
           intervalRef.current = WebAPI.Window.setInterval2(
-            window,
+            WebAPI.DOM.window,
             ~handler=_ => doScroll(step),
             ~timeout=100,
           )
@@ -41,7 +41,7 @@ let make = _ => {
 
   Signal.useSignalEffect(() => {
     Store.srtContainer->Signal.track // subscribe to srtContainer changes, so arrow will apropriately appear when a new SRT-caption was added
-    WebAPI.Window.setTimeout(window, ~handler=_ => doScroll(0.0), ~timeout=100)->ignore // pause to give component some time to render checkboxes
+    WebAPI.DOM.window->WebAPI.Window.setTimeout(~handler=_ => doScroll(0.0), ~timeout=100)->ignore // pause to give component some time to render checkboxes
     doScroll(0.0) // so i don't have to create another useEffect just for initial render
     None
   })
