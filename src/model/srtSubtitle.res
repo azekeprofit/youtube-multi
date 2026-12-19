@@ -1,12 +1,13 @@
 let pop = (iter, fun) =>
-  switch iter->Iterator.next {
-  | {value: Some(Some(s))} => fun(s)
+  switch iter->IteratorObject.next {
+  | Yield({value: Some(s)}) => fun(s)
   | _ => None
   }
 
-let str = i => pop(i, s => Some(s))
+let str = i => pop(i, n => Some(n))
 let float = i => pop(i, Float.fromString)
-let int = i => pop(i, n => Int.fromString(n))
+let int = i => pop(i, Int.fromString)
+
 let time = i => {
   let? Some(hour) = float(i)
   let? Some(minute) = float(i)
@@ -18,19 +19,19 @@ let time = i => {
 
 let loadSrtLine = (track, capId, srtLines) => {
   let lineRegex = /(\d+)\r?\n(\d\d):(\d\d):(\d\d)\,(\d\d\d) --> (\d\d):(\d\d):(\d\d)\,(\d\d\d)\r?\n/
-  let i = srtLines->String.splitByRegExp(lineRegex)->Array.values->Iterator.drop(1)
+  let i = srtLines->String.splitByRegExp(lineRegex)->Array.values->IteratorObject.drop(1)
 
   // @tailcall // see: https://github.com/rescript-lang/rescript/pull/9592/
-  let rec cue = i => {
+  let rec cue = _ => {
     let? Some(index) = int(i)
     let? Some(start) = time(i)
     let? Some(end) = time(i)
     let? Some(text) = str(i)
     Captions.addCue(track, capId, start, end, text, index)
-    cue(i)
+    cue()
   }
 
-  cue(i)->ignore
+  cue()->ignore
 }
 
 let createTrack = (fileName, lines) =>

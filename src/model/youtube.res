@@ -49,7 +49,7 @@ type ytPlayerState =
 
 type stateChangeListener = ytPlayerState => unit
 
-@unboxed type ytPlayer = Player(WebAPI.DOMTypes.element)
+@unboxed type ytPlayer = Player(WebAPI.DOMTree.element)
 @send external getPlayerResponse: ytPlayer => Null.t<ytPlayerResponse> = "getPlayerResponse"
 @send external toggleSubtitles: ytPlayer => unit = "toggleSubtitles"
 @send external toggleSubtitlesOn: ytPlayer => unit = "toggleSubtitlesOn"

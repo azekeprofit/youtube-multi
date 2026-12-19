@@ -8,6 +8,7 @@ let getCaptionId = (videoId, VssId(vssId)) => CaptionId(
   | _ => ``
   },
 )
+
 let asKey = (CaptionId(key)) => key
 
 // cleanups for effects

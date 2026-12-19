@@ -6,9 +6,11 @@ let update = (store: Signal.t<Dict.t<'t>>, key: string, value: 't) => {
 
 let trackContainer = Signal.make(dict{})
 
-let addTrackToCache = (captionId, track: WebAPI.WebVTTTypes.textTrack) =>
+let addTrackToCache = (captionId, track: WebAPI.WebVttTypes.textTrack) =>
   trackContainer->update(captionId->Types.asKey, track)
-external asMediaElement: WebAPI.DOMTypes.element => WebAPI.DOMTypes.htmlVideoElement = "%identity"
+
+external asMediaElement: WebAPI.DOMTree.element => WebAPI.HTMLVideoElement.t = "%identity"
+
 let addTrack = (captionId, trackName) => {
   let? Some(videoTag) = Youtube.getVideoTag()
   let track =
@@ -25,9 +27,14 @@ type storage = {state?: Dict.t<captionStatus>}
 let storageId = "youtube multi storage"
 external parseStorage: string => storage = "JSON.parse"
 external stringifyStorage: storage => string = "JSON.stringify"
+
 let getStorageShowCaps = _ =>
   {
-    let? Some(item) = window.localStorage->WebAPI.Storage.getItem(storageId)->Null.toOption
+    let? Some(item) =
+      WebAPI.DOM.window
+      ->WebAPI.Window.localStorage
+      ->WebAPI.Storage.getItem(storageId)
+      ->Null.toOption
     let? Some(state) = parseStorage(item).state
     Some(state)
   }->Option.getOr(dict{})
@@ -45,10 +52,9 @@ let saveStorage = (captionId, showCap) => {
     }
   )
   newState->Dict.set(captionId->Types.asKey, showCap)
-  window.localStorage->WebAPI.Storage.setItem(
-    ~key=storageId,
-    ~value=stringifyStorage({state: newState}),
-  )
+  WebAPI.DOM.window
+  ->WebAPI.Window.localStorage
+  ->WebAPI.Storage.setItem(~key=storageId, ~value=stringifyStorage({state: newState}))
 }
 
 let setShowCap = (captionId, show: captionStatus) => {
@@ -69,5 +75,6 @@ let getShowCap = captionId => {
 
 let srtContainer = Signal.make(dict{})
 let srtKeys = Signal.computed(_ => srtContainer.value->Dict.keysToArray)
+
 let addSrtCaption = (captionId, fileName: string) =>
   srtContainer->update(captionId->Types.asKey, fileName)

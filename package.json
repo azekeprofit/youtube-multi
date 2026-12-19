@@ -4,11 +4,10 @@
   "type": "module",
   "packageManager": "bun",
   "devDependencies": {
-    "@types/dompurify": "^3.2.0",
     "@types/chrome": "^0.1.4",
-    "@rescript/webapi": "^0.1.0-pre-alpha-fd40382",
-    "@types/bun": "latest",
-    "rescript": "^12.3.1"
+    "@rescript/webapi": "0.1.0-alpha-b1d58f9",
+    "rescript": "13.0.0-alpha.7",
+    "@types/bun": "latest"
   },
   "scripts": {
     "watch": "rescript watch",
