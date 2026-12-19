@@ -1,9 +1,8 @@
 type fileReaderState = | @as("EMPTY") Empty | @as("LOADING") Loading | @as("DONE") Done
-type onloadArgument = {target: {result: string}}
 
 type t = {
   readyState: fileReaderState,
-  mutable onload: onloadArgument => unit,
+  mutable onload: {target: {result: string}} => unit,
   // error: WebAPI.Prelude.DOMException.t,
 }
 

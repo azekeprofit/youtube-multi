@@ -22,7 +22,7 @@ let make = (~track, ~captionId) => {
     let? Some(cueList) = track.cues->Null.toOption
 
     // // loadSrtLine always adds at least one cue so by checking if cues are empty we prevent over-fetching
-    if showCap && cueList->VTTCue.cueListLength == 0 {
+    if showCap && cueList.length == 0 {
       // add stub cue
       Captions.addCue(track, captionId, -1.0, -1.0, "", -1)
       let xhr = XMLHttpRequest.make()
