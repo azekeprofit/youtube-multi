@@ -5,4 +5,4 @@ type t = {
 
 @new external make: (float, float, string) => t = "VTTCue"
 external asTrack: t => WebAPI.WebVttTypes.textTrackCue = "%identity"
-external cueListToArray: WebAPI.WebVttTypes.textTrackCueList => array<t> = "Array.from"
+external asArrayLike: WebAPI.WebVttTypes.textTrackCueList => Array.arrayLike<t> = "%identity"

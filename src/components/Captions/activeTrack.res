@@ -1,6 +1,6 @@
 let getCues = captionId =>
   switch Store.trackContainer.value->Dict.get(captionId->Types.asKey) {
-  | Some({activeCues: Value(t)}) => t->VTTCue.cueListToArray
+  | Some({activeCues: Value(t)}) => t->VTTCue.asArrayLike->Array.fromArrayLike
   | _ => []
   }
 
