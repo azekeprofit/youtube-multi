@@ -4,7 +4,7 @@ let update = (store: Signal.t<Dict.t<'t>>, key: string, value: 't) => {
   store.value = newDict
 }
 
-let trackContainer = Signal.make(dict{})
+let trackContainer = dict{}->Signal.make
 
 let addTrackToCache = (captionId, track: WebAPI.WebVttTypes.textTrack) =>
   trackContainer->update(captionId->Types.asKey, track)
@@ -73,7 +73,7 @@ let getShowCap = captionId => {
   }
 }
 
-let srtContainer = Signal.make(dict{})
+let srtContainer = dict{}->Signal.make
 let srtKeys = Signal.computed(_ => srtContainer.value->Dict.keysToArray)
 
 let addSrtCaption = (captionId, fileName: string) =>

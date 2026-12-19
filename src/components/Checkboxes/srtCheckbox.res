@@ -12,6 +12,6 @@ let make = (~captionId) => {
   )
 
   <CaptionCheckbox
-    label={Signalish.fromSignal(ellipsedLabel)} title={Signalish.fromSignal(label)} captionId
+    label={ellipsedLabel->Signalish.fromSignal} title={label->Signalish.fromSignal} captionId
   />
 }

@@ -56,7 +56,7 @@ type stateChangeListener = ytPlayerState => unit
 let asElement = (Player(element)) => element
 
 let getVideoId = player => {
-  let? Some(p) = getPlayerResponse(player)->Null.toOption
+  let? Some(p) = player->getPlayerResponse->Null.toOption
   let? Some(details) = p.videoDetails
   Some(details.videoId)
 }
@@ -66,7 +66,7 @@ let getVideoTag = _ => Preact.get("#movie_player video")
 let getAllTracks = (player: option<ytPlayer>) =>
   {
     let? Some(p) = player
-    let? Some(pl) = getPlayerResponse(p)->Null.toOption
+    let? Some(pl) = p->getPlayerResponse->Null.toOption
     let? Some(caps) = pl.captions
     Some(caps.playerCaptionsTracklistRenderer.captionTracks)
   }->Option.getOr([])

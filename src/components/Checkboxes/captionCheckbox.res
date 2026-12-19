@@ -10,10 +10,9 @@ let make = (~label, ~captionId, ~title) => {
   <label titleAsSignal={title}>
     <input
       type_="checkbox"
-      checkedAsSignal={Signalish.fromSignal(checked)}
+      checkedAsSignal={checked->Signalish.fromSignal}
       onInputEvent={e =>
-        Store.setShowCap(
-          captionId,
+        captionId->Store.setShowCap(
           e.currentTarget.checked ? Date(Date.make()->Date.toString) : None,
         )}
     />

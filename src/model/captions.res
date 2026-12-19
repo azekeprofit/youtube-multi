@@ -36,7 +36,7 @@ type videoPlayerCaptions = {track: Youtube.ytCaptionTrack, captionId: Types.capt
 let playerCaptions = Signal.make([])
 
 videoUrlId.subscribe(vId => {
-  let tracks = Youtube.getAllTracks(videoPlayer.peek())
+  let tracks = videoPlayer.peek()->Youtube.getAllTracks
 
   let filteredTracks = switch tracks {
   | [_] => tracks
