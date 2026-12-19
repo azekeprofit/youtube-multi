@@ -41,7 +41,7 @@ external useComputed: (unit => 't) => t<'t> = "useComputed"
 type showProps = {@as("when") when_: t<bool>, fallback?: Jsx.element, children?: Jsx.element}
 
 @module("@preact/signals/utils")
-external show: Component.component<showProps> = "Show"
+external show: Jsx.component<showProps> = "Show"
 
 type forProps<'val> = {
   each: t<array<'val>>,
@@ -51,7 +51,7 @@ type forProps<'val> = {
 }
 
 @module("@preact/signals/utils")
-external for_: Component.component<forProps<'val>> = "For"
+external for_: Jsx.component<forProps<'val>> = "For"
 
 /// Prevent Rescript optimising away signal values as dead code, because we need signal.value evaluating
 //  for its tracking effect even if value itself isn't used

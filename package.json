@@ -11,7 +11,7 @@
   "scripts": {
     "watch:rescript": "rescript watch",
     "watch:bundle": "bun run cfg/watch.js",
-    "dev": "bun run --parallel watch:rescript watch:bundle",
+    "watch": "bun run --parallel watch:rescript watch:bundle",
     "clean": "rescript clean",
     "format": "rescript format",
     "build": "bun run rescript build; bun run cfg/build.js"
