@@ -23,7 +23,8 @@ intervalId := WebAPI.Window.setInterval2(
         switch Preact.get(`#${ytControlPanelId}`) {
         | Some(controlPanel) => controlPanel
         | None =>
-          let controlPanel = WebAPI.DOM.window->WebAPI.Window.document->WebAPI.Document.createElement(`span`)
+          let controlPanel =
+            WebAPI.DOM.window->WebAPI.Window.document->WebAPI.Document.createElement(`span`)
           multiLangButton->WebAPI.Element.before(controlPanel->WebAPI.Element.asNode)
           controlPanel.id = ytControlPanelId
           controlPanel
@@ -35,6 +36,6 @@ intervalId := WebAPI.Window.setInterval2(
   ~timeout=200,
 )
 
-WebAPI.DOM.window->WebAPI.Window.document->WebAPI.Document.addEventListener(Custom(Types.youtubePotEvent), payload =>
-  Pots.addPot(payload)
-)
+WebAPI.DOM.window
+->WebAPI.Window.document
+->WebAPI.Document.addEventListener(Custom(Types.youtubePotEvent), payload => Pots.addPot(payload))

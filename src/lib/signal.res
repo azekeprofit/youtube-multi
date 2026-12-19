@@ -42,6 +42,7 @@ type showProps = {@as("when") when_: t<bool>, fallback?: Jsx.element, children?:
 
 @module("@preact/signals/utils")
 external show: Component.component<showProps> = "Show"
+
 let show = show
 
 type forProps<'val> = {
@@ -52,7 +53,8 @@ type forProps<'val> = {
 }
 
 @module("@preact/signals/utils")
-external for_:Component.component<forProps<'val>> = "For"
+external for_: Component.component<forProps<'val>> = "For"
+
 let for_ = for_
 
 /// Prevent Rescript optimising away signal values as dead code, because we need signal.value evaluating

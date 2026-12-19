@@ -2,8 +2,8 @@
 /* Below is a number of aliases to the common `Jsx` module */
 type element = Jsx.element
 
-type component<'t>=Component.component<'t>
-let component=Component.component
+type component<'t> = Component.component<'t>
+let component = Component.component
 
 @module("preact/jsx-runtime")
 external jsx: (component<'props>, 'props) => element = "jsx"
