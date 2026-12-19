@@ -55,5 +55,4 @@ external for_: Jsx.component<forProps<'val>> = "For"
 
 /// Prevent Rescript optimising away signal values as dead code, because we need signal.value evaluating
 //  for its tracking effect even if value itself isn't used
-external track: 'v => unit = "%identity"
-let track: t<'v> => unit = signal => signal.value->track
+let track: t<'v> => unit = signal => signal.value->ignore
