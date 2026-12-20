@@ -85,8 +85,8 @@ external render: (element, WebAPI.DOMTree.element) => unit = "render"
 @module("preact")
 external createPortal: (element, WebAPI.DOMTree.element) => Jsx.element = "createPortal"
 
-@module("@preact/hooks")
-external useEffect: (unit => Types.cleanup) => unit = "useEffect"
+@module("preact/hooks")
+external useEffect: (unit => Types.cleanup, array<_>) => unit = "useEffect"
 
 @module("preact/hooks")
 external useMemo: (unit => 'val, array<_>) => 'val = "useMemo"

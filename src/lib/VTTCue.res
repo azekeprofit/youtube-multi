@@ -1,5 +1,6 @@
 type t = {
   text: string,
+  @meth getCueAsHTML: unit => WebAPI.DOMTree.documentFragment,
   ...WebAPI.WebVttTypes.textTrackCue,
 }
 
