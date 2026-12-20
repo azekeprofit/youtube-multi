@@ -8,9 +8,10 @@ let make = _ =>
         <input
           type_="file"
           accept=".srt"
+          multiple={false}
           onInputEvent={e =>
-            switch e.currentTarget.files[0] {
-            | Some(file) => file->SrtSubtitle.loadSrtCaptions
+            switch e.currentTarget.files {
+            | [file] => file->SrtSubtitle.loadSrtCaptions
             | _ => ()
             }}
         />
